@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joy's Garden 🌿 Dashboard Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f3ef 0%, #e8e5df 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #4a4a4a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #7d9b76 0%, #5a7856 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(93, 120, 86, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.1;
+            top: -20px;
+            right: 50px;
+            transform: rotate(-15deg);
+        }
+
+        header::after {
+            content: '🪴';
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.1;
+            bottom: -10px;
+            left: 50px;
+            transform: rotate(15deg);
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            color: #e8f5e9;
+            font-size: 1.2rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #5a7856;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid #a67c52;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7d9b76, #a67c52);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(125, 155, 118, 0.2);
+            border-color: #7d9b76;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            color: #5a7856;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #f0f4ef;
+            color: #5a7856;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .coming-soon {
+            opacity: 0.7;
+            position: relative;
+        }
+
+        .coming-soon::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #a67c52;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #7d9b76;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        .botanical-accent {
+            position: fixed;
+            font-size: 4rem;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .accent-1 { top: 10%; left: 5%; transform: rotate(-20deg); }
+        .accent-2 { top: 40%; right: 8%; transform: rotate(15deg); }
+        .accent-3 { bottom: 15%; left: 10%; transform: rotate(-10deg); }
+        .accent-4 { top: 60%; right: 15%; transform: rotate(25deg); }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Botanical Background Accents -->
+    <div class="botanical-accent accent-1">🌱</div>
+    <div class="botanical-accent accent-2">🍃</div>
+    <div class="botanical-accent accent-3">🌿</div>
+    <div class="botanical-accent accent-4">🪴</div>
+
+    <div class="container">
+        <header>
+            <h1>🌿 Joy's Garden</h1>
+            <p class="subtitle">Where projects grow and flourish</p>
+        </header>
+
+        <!-- Personal Growth & Learning -->
+        <section class="section">
+            <h2 class="section-title">
+                <span>📚</span> Personal Growth & Learning
+            </h2>
+            <div class="cards-grid">
+                <a href="https://nuseer.github.io/rork-studypilot-studypal/" class="card" target="_blank">
+                    <span class="card-icon">✈️</span>
+                    <h3 class="card-title">Study Pilot</h3>
+                    <p class="card-description">Custom WGU learning dashboard with course tracking, weak area management, pass trigger system, and Notability integration. Your command center for accelerated degree completion.</p>
+                    <span class="card-tag">Education</span>
+                    <span class="card-tag">WGU</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Roots & Heritage -->
+        <section class="section">
+            <h2 class="section-title">
+                <span>🌳</span> Roots & Heritage
+            </h2>
+            <div class="cards-grid">
+                <a href="https://nuseer.github.io/roots-records./" class="card" target="_blank">
+                    <span class="card-icon">📜</span>
+                    <h3 class="card-title">Roots & Records</h3>
+                    <p class="card-description">African American genealogy dashboard with rebuilt Reports section, multi-book Family Book Builder, and AI Story Engine. 6,000+ lines of heritage preservation tools.</p>
+                    <span class="card-tag">Genealogy</span>
+                    <span class="card-tag">Afrofuturism</span>
+                </a>
+
+                <a href="https://nuseer.github.io/Enoch/" class="card" target="_blank">
+                    <span class="card-icon">📖</span>
+                    <h3 class="card-title">Books of Enoch</h3>
+                    <p class="card-description">Sacred archive preserving the ancient Books of Enoch with searchable text, study tools, and contextual resources for deep scriptural exploration.</p>
+                    <span class="card-tag">Faith</span>
+                    <span class="card-tag">Scripture</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Wellness & Wisdom -->
+        <section class="section">
+            <h2 class="section-title">
+                <span>🌿</span> Wellness & Wisdom
+            </h2>
+            <div class="cards-grid">
+                <a href="https://nuseer.github.io/Root-wise/rootwise-enhanced.html" class="card" target="_blank">
+                    <span class="card-icon">🍵</span>
+                    <h3 class="card-title">Rootwise</h3>
+                    <p class="card-description">Herbal medicine platform exploring traditional plant-based healing wisdom. Educational resource for natural wellness and botanical knowledge.</p>
+                    <span class="card-tag">Herbalism</span>
+                    <span class="card-tag">Wellness</span>
+                </a>
+
+                <div class="card coming-soon">
+                    <span class="card-icon">⛪</span>
+                    <h3 class="card-title">Ministry Dashboard</h3>
+                    <p class="card-description">Comprehensive ministry management system for Empowered to Live Ministries featuring the GO dashboard, Burlington County NJ resources, and NKJV Bible integration.</p>
+                    <span class="card-tag">Ministry</span>
+                    <span class="card-tag">Faith</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Tools -->
+        <section class="section">
+            <h2 class="section-title">
+                <span>💼</span> Professional Tools
+            </h2>
+            <div class="cards-grid">
+                <a href="https://nuseer.github.io/refund-reference-portal/" class="card" target="_blank">
+                    <span class="card-icon">🏥</span>
+                    <h3 class="card-title">My Refund Reference Portal</h3>
+                    <p class="card-description">Comprehensive refund workflow reference with all Epic activity codes, calculators, SOPs, and step-by-step processing guides. Password-protected team resource.</p>
+                    <span class="card-tag">UF Health</span>
+                    <span class="card-tag">Workflows</span>
+                </a>
+
+                <a href="https://nuseer.github.io/manager_report/" class="card" target="_blank">
+                    <span class="card-icon">📊</span>
+                    <h3 class="card-title">Manager Reporting</h3>
+                    <p class="card-description">WQ Assignment Reports Portal and Monthly Staff Productivity Dashboard. Team-level analytics and performance tracking tools with Save & Share workflow.</p>
+                    <span class="card-tag">Analytics</span>
+                    <span class="card-tag">Leadership</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>🌱 Cultivated with intention • Grown with purpose • Nurtured with care 🪴</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Joy Watford Design</p>
+        </footer>
+    </div>
+</body>
+</html>
